@@ -1,0 +1,252 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BasisX Open Academy — BasisX Open Code Foundation</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div>
+            <a href="/" class="brand">
+                <div class="brand-badge">BX</div>
+                <div>
+                    <div class="brand-title">BasisX Academy</div>
+                    <div class="brand-sub">Open Code Foundation</div>
+                </div>
+            </a>
+
+            <nav class="nav-group">
+                <a href="/" class="nav-item active">Главная</a>
+                <a href="#courses" class="nav-item" onclick="switchTab('courses')">Курсы</a>
+                <a href="#docs" class="nav-item" onclick="switchTab('docs')">Документация LOOM / L-ASM</a>
+                <a href="#contests" class="nav-item" onclick="switchTab('contests')">Конкурсы</a>
+                <a href="#about" class="nav-item" onclick="switchTab('about')">О проекте и авторе</a>
+            </nav>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="auth-box">
+                <button class="btn-small" onclick="openModal('loginModal')">Войти</button>
+                <button class="btn-small primary" onclick="openModal('registerModal')">Регистрация</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <!-- Скачать BOLC v1.0.0 + Пожертвования -->
+        <section class="release-banner">
+            <div class="release-info">
+                <span class="release-tag">Self-Hosted Toolchain • Windows x86-64</span>
+                <h2>BOLC v1.0.0 — Единый драйвер компиляции LOOM и L-ASM</h2>
+                <p>Включает самодостаточный компилятор llc (v2.26.12), ассемблер lasm (v1.3) и линковщик llink без зависимости от Python и GCC.</p>
+            </div>
+            <div class="release-actions">
+                <a href="https://github.com/pirwu/BOLC-basisx-open-loom-lasm-compiler/releases/tag/v1.0.0" target="_blank" class="btn-download">
+                    Скачать BOLC v1.0.0
+                </a>
+                <button class="btn-donate" onclick="openModal('donateModal')">
+                    Поддержать проект
+                </button>
+            </div>
+        </section>
+
+        <h1 class="page-title">Главная</h1>
+
+        <div class="tabs">
+            <button class="tab active" id="tab-courses" onclick="switchTab('courses')">Курсы</button>
+            <button class="tab" id="tab-docs" onclick="switchTab('docs')">Документация</button>
+            <button class="tab" id="tab-contests" onclick="switchTab('contests')">Конкурсы</button>
+            <button class="tab" id="tab-about" onclick="switchTab('about')">О проекте и авторе</button>
+        </div>
+
+        <!-- ================= КУРСЫ ================= -->
+        <section id="section-courses">
+            <div class="pills">
+                <button class="pill active">Все</button>
+                <button class="pill">Бесплатная теория</button>
+                <button class="pill">Практика</button>
+            </div>
+
+            <% if (typeof courses === 'undefined' || courses.length === 0) { %>
+                <div class="empty-state">
+                    <p>Курсы пока не добавлены.</p>
+                    <p style="margin-top: 6px; font-size: 13px;">
+                        Создайте файл <code>content/courses/lesson-1.md</code>, и он автоматически появится здесь.
+                    </p>
+                </div>
+            <% } else { %>
+                <div class="grid">
+                    <% courses.forEach(course => { %>
+                        <a href="/course/<%= course.slug %>" class="card">
+                            <div>
+                                <div class="card-cat"><%= course.category %></div>
+                                <div class="card-title"><%= course.title %></div>
+                                <div class="card-desc"><%= course.description %></div>
+                            </div>
+                            <div class="card-meta">
+                                <span><%= course.author || 'BasisX Open Code Foundation' %></span>
+                                <span>·</span>
+                                <span><%= course.date || '' %></span>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+        <!-- ================= ДОКУМЕНТАЦИЯ ================= -->
+        <section id="section-docs" style="display: none;">
+            <% if (typeof docs === 'undefined' || docs.length === 0) { %>
+                <div class="empty-state">
+                    <p>Документация LOOM и L-ASM скоро появится здесь.</p>
+                    <p style="margin-top: 6px; font-size: 13px;">
+                        Положите файлы <code>loom.md</code> или <code>lasm.md</code> в папку <code>content/docs/</code>.
+                    </p>
+                </div>
+            <% } else { %>
+                <div class="grid">
+                    <% docs.forEach(doc => { %>
+                        <a href="/docs/<%= doc.slug %>" class="card">
+                            <div>
+                                <div class="card-cat">Документация</div>
+                                <div class="card-title"><%= doc.title %></div>
+                                <div class="card-desc"><%= doc.description %></div>
+                            </div>
+                            <div class="card-meta">
+                                <span><%= doc.author || 'BasisX Open Code Foundation' %></span>
+                                <span>·</span>
+                                <span><%= doc.date || '' %></span>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+        <!-- ================= КОНКУРСЫ ================= -->
+        <section id="section-contests" style="display: none;">
+            <% if (typeof contests === 'undefined' || contests.length === 0) { %>
+                <div class="empty-state">
+                    <p>Конкурсы скоро появятся.</p>
+                    <p style="margin-top: 6px; font-size: 13px;">
+                        Создайте файл <code>content/contests/contest-1.md</code>.
+                    </p>
+                </div>
+            <% } else { %>
+                <div class="grid">
+                    <% contests.forEach(contest => { %>
+                        <a href="/contest/<%= contest.slug %>" class="card">
+                            <div>
+                                <div class="card-cat"><%= contest.category || 'Конкурс' %></div>
+                                <div class="card-title"><%= contest.title %></div>
+                                <div class="card-desc"><%= contest.description %></div>
+                            </div>
+                            <div class="card-meta">
+                                <span><%= contest.author || 'BasisX Open Code Foundation' %></span>
+                                <span>·</span>
+                                <span><%= contest.date || '' %></span>
+                            </div>
+                        </a>
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+        <!-- ================= О ПРОЕКТЕ И АВТОРЕ ================= -->
+        <section id="section-about" class="about-section" style="display: none;">
+            <div class="info-box">
+                <h3>О проекте и BasisX Open Code Foundation</h3>
+                <p>
+                    <strong>BasisX Open Academy</strong> — открытая образовательная инициатива, созданная для глубокого изучения устройства процессора, машинного кода, ассемблера и архитектуры компиляторов без поверхностного копирования кода через ИИ. Вся теория, исходный код и документация доступны бесплатно.
+                </p>
+                <div class="links-row">
+                    <a href="https://github.com/pirwu/loom-programming-language" target="_blank">GitHub: LOOM</a>
+                    <a href="https://github.com/pirwu/L-ASM" target="_blank">GitHub: L-ASM</a>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>Об авторе</h3>
+                <p>
+                    Привет! Мне 16 лет, и я уже около 5 лет занимаюсь низкоуровневым программированием и разработкой компиляторов. Я создал самодостаточный язык программирования <strong>LOOM</strong>, ассемблер <strong>L-ASM</strong> и тулчейн <strong>BOLC</strong> с нуля. Моя цель — делиться реальными инженерными знаниями с теми, кто хочет понимать, как программы работают на уровне железа.
+                </p>
+            </div>
+
+            <div class="info-box">
+                <h3>Предложить свой курс</h3>
+                <p>
+                    Хотите поделиться знаниями? Отправьте материал на проверку — после одобрения курс появится на платформе.
+                </p>
+                <div class="links-row">
+                    <a href="/submit">Отправить курс →</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="legal">
+            © 2026 BasisX Open Code Foundation • BasisX Open Academy. Свободные образовательные материалы по системному программированию.
+        </footer>
+    </main>
+
+    <!-- Модальное окно пожертвований -->
+    <div class="modal-backdrop" id="donateModal" onclick="closeOnBg(event, 'donateModal')">
+        <div class="modal">
+            <h3>Поддержать BasisX Open Code Foundation</h3>
+            <p>Все теоретические курсы и тулчейн BOLC распространяются бесплатно. Ваши пожертвования помогают развивать платформу и документацию.</p>
+            <p><strong>СБП / Карта / CloudTips:</strong><br>Добавьте сюда вашу ссылку на приём донатов</p>
+            <button class="btn-small primary" style="width: 100%;" onclick="closeModal('donateModal')">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно входа -->
+    <div class="modal-backdrop" id="loginModal" onclick="closeOnBg(event, 'loginModal')">
+        <div class="modal">
+            <h3>Вход в аккаунт</h3>
+            <p>Войдите, чтобы сохранять прогресс обучения и получать сертификаты.</p>
+            <input type="email" placeholder="Электронная почта">
+            <input type="password" placeholder="Пароль">
+            <button class="btn-small primary" style="width: 100%;" onclick="closeModal('loginModal')">Войти</button>
+        </div>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div class="modal-backdrop" id="registerModal" onclick="closeOnBg(event, 'registerModal')">
+        <div class="modal">
+            <h3>Регистрация</h3>
+            <p>Создайте аккаунт BasisX Open Academy для доступа к обучению.</p>
+            <input type="text" placeholder="Имя и фамилия (для сертификатов)">
+            <input type="email" placeholder="Электронная почта">
+            <input type="password" placeholder="Придумайте пароль">
+            <button class="btn-small primary" style="width: 100%;" onclick="closeModal('registerModal')">Создать аккаунт</button>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(name) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            const activeTab = document.getElementById('tab-' + name);
+            if (activeTab) activeTab.classList.add('active');
+
+            document.getElementById('section-courses').style.display  = (name === 'courses')  ? 'block' : 'none';
+            document.getElementById('section-docs').style.display     = (name === 'docs')     ? 'block' : 'none';
+            document.getElementById('section-contests').style.display = (name === 'contests') ? 'block' : 'none';
+            document.getElementById('section-about').style.display    = (name === 'about')    ? 'grid'  : 'none';
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function closeOnBg(e, id) {
+            if (e.target.id === id) closeModal(id);
+        }
+    </script>
+</body>
+</html>

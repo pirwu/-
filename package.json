@@ -1,0 +1,15 @@
+﻿{
+  "name": "basisx-open-academy",
+  "version": "1.0.0",
+  "description": "BasisX Open Academy — BasisX Open Code Foundation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.1",
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.0"
+  }
+}
